@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b13">
+<title>Updraft · Shanghai</title>
+<meta name="description" content="A 20-second animated flight over Shanghai at sunset. Made with Cinetic Studio by Leonxlnx.">
+<link rel="author" href="credits.txt">
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #080b13; display: grid; min-height: 100vh; min-height: 100dvh; place-items: center }
+  main { width: min(100vw, 177.7778vh); width: min(100vw, 177.7778dvh); position: relative; aspect-ratio: 16/9; container-type: inline-size }
+  video { width: 100%; height: 100%; display: block; background: #080b13 }
+  button {
+    position: absolute; inset: 0; display: flex; justify-content: space-between;
+    align-items: flex-end; background: linear-gradient(transparent 53%, #050c2650 74%, #050a20e0);
+    cursor: pointer; border: 0; width: 100%; padding: 0 5.7% 4.7%; text-align: left; color: #fff;
+    font-family: 'Segoe UI', Arial, sans-serif
+  }
+  [hidden] { display: none }
+  button:focus-visible { outline: .25cqw solid white; outline-offset: -.5cqw }
+  .title { display: grid; gap: 1.1cqw }
+  .location { margin-left: .22cqw; font-size: 1.26cqw; letter-spacing: .42em; font-weight: 600 }
+  .location span { margin-right: 1.52cqw; font-size: 1.4cqw; letter-spacing: .28em }
+  .name { display: block; width: 30cqw; fill: currentColor }
+  .play { display: flex; align-items: center; gap: 1.6cqw; font-size: 1.35cqw; letter-spacing: .12em; font-weight: 600 }
+  .icon { border-radius: 50%; width: 6.1cqw; height: 6.1cqw; display: grid; place-items: center;
+    background: #fff; color: #11172a; transition: transform .25s ease }
+  .icon svg { width: 34%; margin-left: 6%; fill: currentColor }
+  @media (hover:hover) { button:hover .icon { transform: scale(1.08) } }
+  @media (max-width: 660px) {
+    .location,.location span,.play { font-size: 2.2cqw }
+    .name { width: 36cqw }
+    .icon { width: 9cqw; height: 9cqw }
+  }
+  @media (prefers-reduced-motion: reduce) { .icon { transition: none } }
+</style>
+</head>
+<body>
+<main>
+  <video controls playsinline preload="metadata" poster="Poster.jpg" src="Updraft.mp4" aria-label="Updraft. An armored pilot flies over Shanghai at sunset. Instrumental score and jet sounds.">
+    <a href="Updraft.mp4">Watch Updraft</a>
+  </video>
+  <button type="button" aria-label="Play Updraft with sound" hidden>
+    <span class="title">
+      <span class="location"><span lang="zh">上海</span>SHANGHAI</span>
+      <svg class="name" viewBox="0 0 727 90" aria-label="Updraft" role="img">
+        <g transform="translate(22 0) skewX(-13.5)" fill-rule="evenodd">
+          <path d="M0 0H21V63L29 71H57L65 63V0H86V72L68 90H18L0 72Z"/>
+          <path transform="translate(100)" d="M0 0H69L84 15V47L69 62H21V90H0ZM21 18H58L63 23V39L58 44H21Z"/>
+          <path transform="translate(198)" d="M0 0H63L86 23V67L63 90H0ZM21 19H54L65 30V60L54 71H21Z"/>
+          <path transform="translate(298)" d="M0 0H68L83 15V44L69 58L89 90H64L46 60H21V90H0ZM21 18H57L62 23V37L57 42H21Z"/>
+          <path transform="translate(401)" d="M-6 90L34 0H60L98 90H74L46 23L29 64H54L61 81H22L18 90Z"/>
+          <path transform="translate(513)" d="M0 0H79V19H21V39H65V57H21V90H0Z"/>
+          <path transform="translate(606)" d="M0 0H88V19H55V90H33V19H0Z"/>
+        </g>
+      </svg>
+    </span>
+    <span class="play">00:20<span class="icon"><svg viewBox="0 0 20 24"><path d="M0 1Q0 0 1 0L19 11Q20 12 19 13L1 24Q0 24 0 23Z"/></svg></span></span>
+  </button>
+</main>
+<script>
+  const video = document.querySelector('video')
+  const play = document.querySelector('button')
+  video.controls = false
+  play.hidden = false
+  play.addEventListener('click', async () => {
+    video.controls = true
+    play.hidden = true
+    video.focus({preventScroll:true})
+    try { await video.play() } catch { video.controls = true }
+  })
+  video.addEventListener('error', () => {
+    play.hidden = true
+    video.controls = true
+  })
+</script>
+</body>
+</html>

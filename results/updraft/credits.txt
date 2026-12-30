@@ -1,0 +1,10 @@
+Updraft · Shanghai
+
+An original 20-second 3D flight study for Cinetic Playground.
+The skyline, pilot and flight animation were built in code.
+OpenAI Sound generated the instrumental score and jet effects.
+
+Made with Cinetic Studio by Leonxlnx.
+https://github.com/Leonxlnx/cinetic
+Copyright (c) 2026 Leonxlnx
+The accompanying LICENSE.txt covers Cinetic software.

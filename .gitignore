@@ -4,11 +4,28 @@
 skills-lock.json
 
 node_modules/
+.vercel/
+.env
+.env.*
 __pycache__/
 *.pyc
 .DS_Store
 dist/
 out/
+
+# Local production caches, external source models, Sound continuation data
+/tests/out/
+# Local footage and previews pending separate rights review
+/results/nanjing-road/
+/results/after-rain/*.mp4
+/results/after-rain/*.jpg
+/results/index.html
+*.dat
+*.glb
+*.fbx
+*.blend1
+*.tmp
+.venv/
 
 # working drafts: merged into references/ and the library before a release, never committed
 _drafts/
